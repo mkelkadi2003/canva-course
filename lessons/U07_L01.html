@@ -389,5 +389,15 @@ document.getElementById('prevBtn').onclick=()=>{if(idx>0){idx--;render()}};
 render();
 
 </script>
+<script>/* مبدّل اللغة: يحفظ الخطوة الحالية عند الانتقال إلى اللغة الأخرى */
+(()=>{const tell=()=>{if(parent!==window)parent.postMessage({abStep:idx,abDone:Object.keys(done).map(Number)},'*')},r0=render;
+render=function(){r0();tell()};
+const s=location.hash.match(/s=(\d+)/),d=location.hash.match(/d=([\d.]+)/);
+if(d)d[1].split('.').forEach(i=>{if(STEPS[i])done[i]=1});
+if(s&&STEPS[s[1]])go(+s[1]);else tell();
+if(parent===window){document.head.insertAdjacentHTML('beforeend',`<style>.langsw{display:flex;align-items:center;gap:6px;border:1px solid var(--gold,#e9a83f);border-radius:20px;padding:3px 5px;background:#fff;font-size:14px;font-weight:700;white-space:nowrap;direction:rtl}.langsw a{color:#1f1640;text-decoration:none;padding:4px 12px;border-radius:16px}.langsw a[aria-current]{background:var(--gold,#e9a83f)}.langsw a:hover{text-decoration:underline}.langsw a:focus-visible{outline:2px solid #1f1640;outline-offset:1px}.langsw i{color:#a79fc6;font-style:normal}.langfix{position:fixed;top:10px;inset-inline-end:14px;z-index:60;box-shadow:0 4px 14px rgba(31,22,64,.25)}</style>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="langsw langfix" role="group" aria-label="اللغة · Language"><a lang="ar" href="#" aria-current="true">العربية</a><i>|</i><a lang="en" href="../Canva_AI_Course_EN/lessons/U07_L01.html">English</a></div>`);
+document.querySelectorAll('.langfix a').forEach(a=>a.onclick=e=>{e.preventDefault();if(!a.hasAttribute('aria-current'))location.href=a.getAttribute('href')+'#s='+idx+'&d='+Object.keys(done).join('.')})}})();
+</script>
 </body>
 </html>
